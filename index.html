@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1424">
+  <meta name="description" content="ROOKIVOX — онлайн-занятия по шахматам для детей и начинающих. Первое занятие бесплатно, далее 100 ₽ за занятие.">
+  <title>ROOKIVOX — шахматы начинаются здесь</title>
+  <style>
+    :root {
+      --bg: #091321;
+      --bg-soft: #101e32;
+      --panel: rgba(18, 33, 54, .82);
+      --panel-2: #14243a;
+      --gold: #e7bd72;
+      --gold-light: #f5dba8;
+      --text: #f4f3ef;
+      --muted: #aab8ca;
+      --line: rgba(231, 189, 114, .2);
+      --green: #9ed5b0;
+      --shadow: 0 24px 70px rgba(0,0,0,.28);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 82% 4%, rgba(80, 107, 145, .22), transparent 34rem),
+        radial-gradient(ellipse at 0% 40%, rgba(231, 189, 114, .08), transparent 28rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; padding: 22px 0; gap: 20px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:900; letter-spacing:.12em; font-size: 1.08rem; }
+    .brand-mark { width:40px; height:40px; display:grid; place-items:center; border:1px solid var(--line); border-radius:13px; color:var(--gold); background:linear-gradient(145deg, rgba(231,189,114,.14), rgba(231,189,114,.03)); font-size:24px; }
+    .nav { display:flex; align-items:center; gap:25px; color:var(--muted); font-size:.92rem; }
+    .nav a:hover { color:var(--gold-light); }
+    .nav-cta { color:var(--bg) !important; background:var(--gold); padding:10px 17px; border-radius:999px; font-weight:800; }
+    .hero { display:grid; grid-template-columns: 1.05fr .95fr; align-items:center; gap:46px; padding:64px 0 86px; }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.2em; font-size:.76rem; font-weight:800; display:flex; align-items:center; gap:10px; }
+    .eyebrow::before { content:""; width:28px; height:1px; background:var(--gold); }
+    h1 { margin:18px 0 18px; font-size:clamp(2.6rem, 6vw, 5.2rem); line-height:1.02; letter-spacing:-.055em; max-width:700px; }
+    h1 span { color:var(--gold); }
+    .lead { color:var(--muted); font-size:1.12rem; max-width:560px; margin:0 0 28px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; border:1px solid transparent; border-radius:14px; padding:14px 19px; font-weight:800; transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease; cursor:pointer; }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-primary { background:linear-gradient(135deg, var(--gold-light), var(--gold)); color:#182337; box-shadow:0 10px 30px rgba(231,189,114,.18); }
+    .btn-secondary { background:rgba(255,255,255,.035); color:var(--text); border-color:rgba(255,255,255,.13); }
+    .btn-secondary:hover { border-color:var(--gold); }
+    .small-note { margin-top:17px; color:var(--muted); font-size:.88rem; }
+    .small-note strong { color:var(--green); }
+    .hero-art { position:relative; min-height:420px; display:grid; place-items:center; }
+    .halo { position:absolute; width:min(440px, 90%); aspect-ratio:1; border-radius:50%; border:1px solid rgba(231,189,114,.18); box-shadow:0 0 90px rgba(91,124,165,.13), inset 0 0 70px rgba(231,189,114,.04); }
+    .halo::before, .halo::after { content:""; position:absolute; inset:24px; border:1px dashed rgba(231,189,114,.17); border-radius:50%; }
+    .halo::after { inset:55px; border-style:solid; opacity:.5; }
+    .chess-card { position:relative; width:min(390px, 90%); padding:18px; border-radius:28px; border:1px solid rgba(231,189,114,.24); background:linear-gradient(145deg, rgba(28,48,74,.96), rgba(10,21,36,.96)); box-shadow:var(--shadow); transform:rotate(-4deg); animation:float 6s ease-in-out infinite; }
+    .board { display:grid; grid-template-columns:repeat(4,1fr); overflow:hidden; border-radius:13px; border:1px solid rgba(255,255,255,.12); aspect-ratio:1; }
+    .sq { display:grid; place-items:center; font-family:Georgia,serif; font-size:clamp(2.5rem, 7vw, 4.4rem); line-height:1; }
+    .light { background:#e9d8b8; color:#19283d; text-shadow:0 2px 0 rgba(255,255,255,.45); }
+    .dark { background:#8d6a4e; color:#fff4df; text-shadow:0 2px 0 rgba(0,0,0,.2); }
+    .art-label { display:flex; justify-content:space-between; align-items:center; padding:16px 3px 2px; color:var(--muted); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; }
+    .art-label b { color:var(--gold); letter-spacing:.18em; }
+    .floating-tag { position:absolute; right:1%; bottom:8%; padding:13px 17px; border-radius:15px; background:#f0d7a7; color:#1b2a3e; font-weight:900; box-shadow:var(--shadow); transform:rotate(5deg); }
+    @keyframes float { 0%,100% { transform:translateY(0) rotate(-4deg); } 50% { transform:translateY(-12px) rotate(-2deg); } }
+    section { padding:72px 0; }
+    .section-head { max-width:650px; margin-bottom:30px; }
+    .section-kicker { color:var(--gold); text-transform:uppercase; letter-spacing:.18em; font-size:.75rem; font-weight:800; }
+    h2 { font-size:clamp(2rem,4vw,3rem); line-height:1.1; letter-spacing:-.04em; margin:10px 0 12px; }
+    .section-head p { color:var(--muted); margin:0; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .feature, .info-card, .contact-card { background:linear-gradient(145deg, rgba(20,36,58,.92), rgba(13,26,44,.88)); border:1px solid rgba(255,255,255,.075); border-radius:var(--radius); padding:24px; box-shadow:0 14px 44px rgba(0,0,0,.12); }
+    .feature-icon { width:48px; height:48px; border-radius:15px; display:grid; place-items:center; color:var(--gold); background:rgba(231,189,114,.1); border:1px solid var(--line); font-size:1.5rem; margin-bottom:18px; }
+    .feature h3, .info-card h3 { margin:0 0 8px; font-size:1.12rem; }
+    .feature p, .info-card p { margin:0; color:var(--muted); font-size:.94rem; }
+    .about { display:grid; grid-template-columns:.75fr 1.25fr; gap:28px; align-items:stretch; }
+    .about-mark { min-height:280px; border-radius:var(--radius); border:1px solid var(--line); background:radial-gradient(circle at 50% 40%, rgba(231,189,114,.17), transparent 58%), var(--panel-2); display:grid; place-items:center; }
+    .about-mark span { color:var(--gold); font-size:9rem; filter:drop-shadow(0 15px 25px rgba(0,0,0,.3)); }
+    .about-copy { padding:12px 0; }
+    .about-copy p { color:var(--muted); }
+    .pill-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:20px; }
+    .pill { color:var(--gold-light); border:1px solid var(--line); background:rgba(231,189,114,.06); border-radius:999px; padding:7px 12px; font-size:.82rem; }
+    .pricing { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .price-card { position:relative; overflow:hidden; padding:28px; border-radius:var(--radius); border:1px solid var(--line); background:linear-gradient(145deg, rgba(231,189,114,.12), rgba(20,36,58,.9) 50%); }
+    .price-card.secondary { border-color:rgba(255,255,255,.08); background:var(--panel); }
+    .price-label { color:var(--muted); font-size:.9rem; }
+    .price { font-size:3.3rem; line-height:1; letter-spacing:-.06em; color:var(--gold-light); font-weight:900; margin:13px 0; }
+    .price-card p { color:var(--muted); margin:0; }
+    .details { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:18px; }
+    .detail { background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.07); border-radius:18px; padding:18px; }
+    .detail span { display:block; font-size:.78rem; color:var(--muted); margin-bottom:5px; }
+    .detail b { font-size:1.05rem; }
+    .contact { background:radial-gradient(ellipse at 90% 50%, rgba(231,189,114,.11), transparent 45%), #0e1b2d; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .contact-inner { display:grid; grid-template-columns:1fr .9fr; gap:30px; align-items:center; }
+    .contact-copy p { color:var(--muted); max-width:500px; }
+    .contact-card { display:grid; gap:13px; }
+    .contact-link { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; padding:15px 16px; border-radius:15px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.09); color:var(--text); text-align:left; cursor:pointer; }
+    .contact-link:hover { border-color:var(--gold); }
+    .contact-link small { display:block; color:var(--muted); font-size:.78rem; }
+    .contact-link strong { display:block; }
+    .contact-symbol { display:grid; place-items:center; width:42px; height:42px; border-radius:13px; background:rgba(231,189,114,.11); color:var(--gold); font-weight:900; font-size:1.1rem; flex:none; }
+    .arrow { color:var(--gold); font-size:1.3rem; }
+    .faq-list { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+    .faq { border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.025); padding:19px; border-radius:17px; }
+    .faq b { display:block; margin-bottom:6px; }
+    .faq p { margin:0; color:var(--muted); font-size:.91rem; }
+    footer { padding:28px 0 38px; color:var(--muted); font-size:.85rem; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; align-items:center; }
+    .footer-brand { color:var(--text); font-weight:900; letter-spacing:.14em; }
+    @media (max-width:800px) {
+      .nav a:not(.nav-cta) { display:none; }
+      .hero { grid-template-columns:1fr; padding:42px 0 62px; gap:20px; }
+      .hero-art { min-height:350px; }
+      .about, .contact-inner { grid-template-columns:1fr; }
+      .about-mark { min-height:210px; }
+      .about-mark span { font-size:7rem; }
+      .grid-3 { grid-template-columns:1fr; }
+    }
+    @media (max-width:560px) {
+      .wrap { width:min(100% - 28px, 1120px); }
+      .topbar { padding:15px 0; }
+      .brand { font-size:.95rem; }
+      .nav-cta { padding:9px 12px; font-size:.82rem; }
+      h1 { font-size:2.75rem; }
+      .lead { font-size:1rem; }
+      .btn { width:100%; }
+      section { padding:55px 0; }
+      .pricing, .details, .faq-list { grid-template-columns:1fr; }
+      .hero-art { min-height:310px; }
+      .floating-tag { right:0; bottom:3%; }
+      .footer-inner { align-items:flex-start; flex-direction:column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="ROOKIVOX — главная">
+      <span class="brand-mark" aria-hidden="true">♜</span>
+      <span>ROOKIVOX</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#lessons">Занятия</a>
+      <a href="#about">О преподавателе</a>
+      <a href="#price">Стоимость</a>
+      <a class="nav-cta" href="#contacts">Записаться ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">Онлайн-школа шахмат</div>
+        <h1>Твой первый ход в <span>большие шахматы.</span></h1>
+        <p class="lead">Понятные и увлекательные занятия для детей, которые хотят научиться играть в шахматы с самого начала.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contacts">Записаться на пробное занятие <span>↗</span></a>
+          <a class="btn btn-secondary" href="#lessons">Узнать о занятиях</a>
+        </div>
+        <p class="small-note"><strong>Первое занятие бесплатно.</strong> Дальше — 100 ₽ за одно занятие.</p>
+      </div>
+      <div class="hero-art" aria-label="Декоративная шахматная доска">
+        <div class="halo"></div>
+        <div class="chess-card">
+          <div class="board" aria-hidden="true">
+            <div class="sq light">♜</div><div class="sq dark">♞</div><div class="sq light">♝</div><div class="sq dark">♛</div>
+            <div class="sq dark">♟</div><div class="sq light">♟</div><div class="sq dark">♟</div><div class="sq light">♟</div>
+            <div class="sq light">♙</div><div class="sq dark">♙</div><div class="sq light">♙</div><div class="sq dark">♙</div>
+            <div class="sq dark">♖</div><div class="sq light">♘</div><div class="sq dark">♗</div><div class="sq light">♕</div>
+          </div>
+          <div class="art-label"><span>Learn · Think · Play</span><b>ROOKIVOX</b></div>
+        </div>
+        <div class="floating-tag">♟ Начни с нуля!</div>
+      </div>
+    </div>
+
+    <section id="lessons">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Чему научимся</div>
+          <h2>Шахматы — шаг за шагом</h2>
+          <p>Начнём с самого простого и постепенно будем разбираться, как устроена игра.</p>
+        </div>
+        <div class="grid-3">
+          <article class="feature">
+            <div class="feature-icon">♟</div>
+            <h3>Правила и фигуры</h3>
+            <p>Познакомимся с доской, фигурами и научимся правильно выполнять каждый ход.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">♞</div>
+            <h3>Тактика и задачки</h3>
+            <p>Будем искать интересные ходы, учиться замечать угрозы и решать шахматные задачи.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">♔</div>
+            <h3>Игровая практика</h3>
+            <p>Сыграем учебные партии и разберём, какие решения помогли, а что можно улучшить.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about">
+        <div class="about-mark" aria-hidden="true"><span>♞</span></div>
+        <div class="about-copy">
+          <div class="section-kicker">Кто проводит занятия</div>
+          <h2>Давай знакомиться!</h2>
+          <p>Меня зовут Селим. Я занимаюсь шахматами около трёх лет и провожу онлайн-занятия для детей, которые только начинают знакомиться с этой игрой.</p>
+          <p>На занятиях будем спокойно разбирать правила, задавать вопросы, решать задачи и учиться играть. Не нужно заранее уметь ходить всеми фигурами — можно прийти совсем новичком.</p>
+          <div class="pill-row">
+            <span class="pill">Для начинающих</span>
+            <span class="pill">Объяснения с нуля</span>
+            <span class="pill">Онлайн в группе</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="price">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Расписание и стоимость</div>
+          <h2>Начать просто</h2>
+          <p>Можно сначала прийти на пробное занятие, познакомиться с форматом и решить, подходит ли он.</p>
+        </div>
+        <div class="pricing">
+          <article class="price-card">
+            <div class="price-label">Первое знакомство</div>
+            <div class="price">0 ₽</div>
+            <p>Первое пробное групповое занятие — бесплатно.</p>
+          </article>
+          <article class="price-card secondary">
+            <div class="price-label">Следующие занятия</div>
+            <div class="price">100 ₽</div>
+            <p>За одно групповое занятие после пробного.</p>
+          </article>
+        </div>
+        <div class="details">
+          <div class="detail"><span>Когда</span><b>Каждую субботу · 15:00</b></div>
+          <div class="detail"><span>Продолжительность</span><b>До 60 минут</b></div>
+          <div class="detail"><span>Формат</span><b>Онлайн · до 20 участников</b></div>
+        </div>
+        <p class="small-note">Занятия проходят в Яндекс Телемосте. Ссылку на встречу отправляю после записи.</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contacts">
+      <div class="wrap contact-inner">
+        <div class="contact-copy">
+          <div class="section-kicker">Запись на занятие</div>
+          <h2>Готов сделать первый ход?</h2>
+          <p>Напиши мне в Telegram. Я отвечу на вопросы, расскажу о ближайшем занятии и отправлю ссылку на подключение.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-link" href="https://t.me/rookivox" target="_blank" rel="noopener noreferrer">
+            <span style="display:flex;align-items:center;gap:12px"><span class="contact-symbol">➤</span><span><strong>Написать в Telegram</strong><small>@rookivox</small></span></span>
+            <span class="arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Частые вопросы</div>
+          <h2>Перед первым занятием</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq"><b>Нужно ли уже уметь играть?</b><p>Нет. Занятия рассчитаны прежде всего на начинающих, в том числе на тех, кто пока не знает, как ходят фигуры.</p></div>
+          <div class="faq"><b>Где проходят занятия?</b><p>Онлайн, в Яндекс Телемосте. Ссылку для подключения получат записавшиеся участники.</p></div>
+          <div class="faq"><b>Сколько длится занятие?</b><p>До 60 минут. Группа рассчитана максимум на 20 участников.</p></div>
+          <div class="faq"><b>Сколько стоит участие?</b><p>Первое занятие бесплатное, каждое следующее — 100 рублей.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><div class="footer-brand">♜ ROOKIVOX</div><div>Онлайн-занятия по шахматам для начинающих</div></div>
+      <div>© <span id="year"></span> ROOKIVOX</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
